@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wi-Fi & VPN Applet
+Comment=Background applet for Wi-Fi and VPN management
+Exec=/usr/bin/wifi-vpn --minimized
+Icon=nm-signal-100-secure
+Terminal=false
+X-GNOME-Autostart-enabled=true
