@@ -25,6 +25,8 @@ def _allowed_argv(argv: list[str]) -> bool:
     if len(argv) == 4 and argv[0] == settings.WG_PATH and argv[1] == "show" and argv[3] == "latest-handshakes": return True
     # wifi: nmcli
     if argv[0] == "/usr/bin/nmcli": return True
+    # cleanup: ip link delete dev <iface>
+    if len(argv) == 5 and argv[0] == "/usr/sbin/ip" and argv[1] == "link" and argv[2] == "delete" and argv[3] == "dev": return True
     return False
 
 def run_privileged(argv: list[str], timeout: int = 30) -> subprocess.CompletedProcess:
@@ -34,10 +36,10 @@ def run_privileged(argv: list[str], timeout: int = 30) -> subprocess.CompletedPr
     _verify_executable(argv[0], what="target executable")
 
     env = os.environ.copy()
-    env["SUDO_ASKPASS"] = "/usr/bin/ssh-askpass"
+    
 
     if _RUNNER.endswith("sudo"):
-        cmd = [_RUNNER, "-A", "--"] + argv
+        cmd = [_RUNNER, "--"] + argv
     else:
         cmd = [_RUNNER, "--"] + argv
 
