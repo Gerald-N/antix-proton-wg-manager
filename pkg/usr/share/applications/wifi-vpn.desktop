@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Wi-Fi & VPN
-Comment=Manage Wi-Fi and WireGuard VPN connections (antiX optimized)
-Exec=/usr/bin/wifi-vpn
-Icon=nm-signal-100-secure
-Terminal=false
-Categories=Network;Settings;
